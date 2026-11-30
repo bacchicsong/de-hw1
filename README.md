@@ -1,52 +1,88 @@
 # ДЗ-1
 
-## Пункт 1. Источник данных
+Репозиторий: https://github.com/bacchicsong/de-hw1
 
-**Название источника и его тип.**  
+## Источник данных
+
 Open-Meteo Forecast API, REST API.
 
-**Что за данные (схема: поля, типы, пример строки).**  
-Почасовой прогноз погоды для Москвы (latitude=55.75, longitude=37.62).
+Почасовой прогноз по Москве (latitude=55.75, longitude=37.62), ~168 строк за прогон (7×24).
 
-| Поле | Тип | Описание |
-|------|-----|----------|
-| time | timestamp | час наблюдения |
-| temperature_2m | float | температура на 2 м, °C |
-| relative_humidity_2m | float | относительная влажность на 2 м, % |
-| precipitation | float | осадки, мм |
-| wind_speed_10m | float | скорость ветра на 10 м, км/ч |
+| Поле | Тип |
+|------|-----|
+| time | timestamp |
+| temperature_2m | float |
+| relative_humidity_2m | float |
+| precipitation | float |
+| wind_speed_10m | float |
 
-Пример строки: time=2026-11-29T00:00, temperature_2m=-2.1, relative_humidity_2m=88, precipitation=0.0, wind_speed_10m=12.3
+Пример строки: time=2026-11-30T00:00, temperature_2m=-3.1, relative_humidity_2m=73, precipitation=0.0, wind_speed_10m=6.6
 
-**Объём (сколько строк/событий).**  
-7 дней × 24 часа = 168 строк за один прогон.
+Выбран без ключа и с понятной JSON-схемой.
 
-**Почему выбран именно этот источник.**  
-Публичный API без ключа, понятная документация и стабильная JSON-схема. Удобно для первого ETL.
-
-**Ссылка на источник.**  
+Ссылка:  
 https://api.open-meteo.com/v1/forecast?latitude=55.75&longitude=37.62&hourly=temperature_2m,relative_humidity_2m,precipitation,wind_speed_10m&forecast_days=7&timezone=Europe/Moscow
 
-## Пункт 2. Docker
+Пример ответа:
 
-Целевая БД: PostgreSQL 15. Таблица `weather.weather_hourly` создаётся через `init/init.sql`.
+```json
+{
+  "latitude": 55.75,
+  "longitude": 37.625,
+  "timezone": "Europe/Moscow",
+  "hourly": {
+    "time": ["2026-11-30T00:00", "2026-11-30T01:00"],
+    "temperature_2m": [-3.1, -3.5],
+    "relative_humidity_2m": [73, 75],
+    "precipitation": [0.0, 0.0],
+    "wind_speed_10m": [6.6, 6.5]
+  }
+}
+```
 
-Запуск:
+## Целевая таблица
+
+`weather.weather_hourly` в PostgreSQL:
+
+| Поле | Тип |
+|------|-----|
+| time | TIMESTAMPTZ, PK |
+| temperature_2m | REAL |
+| relative_humidity_2m | REAL |
+| precipitation | REAL |
+| wind_speed_10m | REAL |
+| loaded_at | TIMESTAMPTZ, default now() |
+
+## Архитектура
+
+Open-Meteo API -> etl.ipynb -> PostgreSQL
+
+```mermaid
+flowchart LR
+  A[Open-Meteo API] --> B[etl.ipynb]
+  B --> C[(PostgreSQL)]
+```
+
+## Как запустить
 
 ```bash
+git clone https://github.com/bacchicsong/de-hw1.git
+cd de-hw1
 cp .env.example .env
 docker compose up -d
+python -m venv .venv
+source .venv/Scripts/activate   # Windows Git Bash
+pip install -r requirements.txt
+jupyter notebook notebooks/etl.ipynb
 ```
 
-Проверка:
+В ноутбуке Run All. В последней ячейке будет `COUNT(*)` и 5 строк.
 
-```bash
-docker compose ps
-docker exec -it de-hw1-postgres psql -U weather -d weather -c "\dt weather.*"
-```
+## Результат
 
-Остановка:
+![Проверка](screenshots/image.png)
 
-```bash
-docker compose down
-```
+## Что можно улучшить
+
+- запуски пайплайна по расписанию, а не вручную
+- подтягивать только новые часы, а не весь прогноз заново
