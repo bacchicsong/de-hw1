@@ -26,3 +26,27 @@ Open-Meteo Forecast API, REST API.
 
 **Ссылка на источник.**  
 https://api.open-meteo.com/v1/forecast?latitude=55.75&longitude=37.62&hourly=temperature_2m,relative_humidity_2m,precipitation,wind_speed_10m&forecast_days=7&timezone=Europe/Moscow
+
+## Пункт 2. Docker
+
+Целевая БД: PostgreSQL 15. Таблица `weather.weather_hourly` создаётся через `init/init.sql`.
+
+Запуск:
+
+```bash
+cp .env.example .env
+docker compose up -d
+```
+
+Проверка:
+
+```bash
+docker compose ps
+docker exec -it de-hw1-postgres psql -U weather -d weather -c "\dt weather.*"
+```
+
+Остановка:
+
+```bash
+docker compose down
+```
