@@ -1,0 +1,109 @@
+[2026-12-06T13:53:20.772+0000] {local_task_job_runner.py:123} INFO - ::group::Pre task execution logs
+[2026-12-06T13:53:20.840+0000] {taskinstance.py:2614} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: weather_hourly.dbt_test manual__2026-12-06T13:53:13+00:00 [queued]>
+[2026-12-06T13:53:20.873+0000] {taskinstance.py:2614} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: weather_hourly.dbt_test manual__2026-12-06T13:53:13+00:00 [queued]>
+[2026-12-06T13:53:20.874+0000] {taskinstance.py:2867} INFO - Starting attempt 1 of 1
+[2026-12-06T13:53:20.920+0000] {taskinstance.py:2890} INFO - Executing <Task(BashOperator): dbt_test> on 2026-12-06 13:53:13+00:00
+[2026-12-06T13:53:20.946+0000] {logging_mixin.py:190} WARNING - /home/airflow/.local/lib/python3.12/site-packages/airflow/task/task_runner/standard_task_runner.py:70 DeprecationWarning: This process (pid=471) is multi-threaded, use of fork() may lead to deadlocks in the child.
+[2026-12-06T13:53:20.939+0000] {standard_task_runner.py:104} INFO - Running: ['airflow', 'tasks', 'run', '***_hourly', 'dbt_test', 'manual__2026-12-06T13:53:13+00:00', '--job-id', '16', '--raw', '--subdir', 'DAGS_FOLDER/***_hourly.py', '--cfg-path', '/tmp/tmp8k1c48q6']
+[2026-12-06T13:53:20.949+0000] {standard_task_runner.py:72} INFO - Started process 472 to run task
+[2026-12-06T13:53:20.949+0000] {standard_task_runner.py:105} INFO - Job 16: Subtask dbt_test
+[2026-12-06T13:53:21.147+0000] {task_command.py:467} INFO - Running <TaskInstance: weather_hourly.dbt_test manual__2026-12-06T13:53:13+00:00 [running]> on host 641bd913dee5
+[2026-12-06T13:53:21.412+0000] {taskinstance.py:3134} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='airflow' AIRFLOW_CTX_DAG_ID='***_hourly' AIRFLOW_CTX_TASK_ID='dbt_test' AIRFLOW_CTX_EXECUTION_DATE='2026-12-06T13:53:13+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-12-06T13:53:13+00:00'
+[2026-12-06T13:53:21.414+0000] {taskinstance.py:732} INFO - ::endgroup::
+[2026-12-06T13:53:21.456+0000] {subprocess.py:78} INFO - Tmp dir root location: /tmp
+[2026-12-06T13:53:21.459+0000] {subprocess.py:88} INFO - Running command: ['/usr/bin/bash', '-c', "dbt test --project-dir /opt/airflow/hw/dbt --profiles-dir /opt/airflow/hw/dbt --vars 'batch_id: batch_bad'"]
+[2026-12-06T13:53:21.478+0000] {subprocess.py:99} INFO - Output:
+[2026-12-06T13:53:30.268+0000] {subprocess.py:106} INFO - [0m13:53:30  Running with dbt=1.13.0-b1
+[2026-12-06T13:53:31.322+0000] {subprocess.py:106} INFO - [0m13:53:31  Registered adapter: postgres=1.11.0
+[2026-12-06T13:53:32.140+0000] {subprocess.py:106} INFO - [0m13:53:32  Unable to do partial parsing because config vars, config profile, or config target have changed
+[2026-12-06T13:53:36.534+0000] {subprocess.py:106} INFO - [0m13:53:36  Found 1 model, 1 snapshot, 2 data tests, 1 source, 481 macros
+[2026-12-06T13:53:36.539+0000] {subprocess.py:106} INFO - [0m13:53:36
+[2026-12-06T13:53:36.541+0000] {subprocess.py:106} INFO - [0m13:53:36  Concurrency: 1 threads (target='dev')
+[2026-12-06T13:53:36.543+0000] {subprocess.py:106} INFO - [0m13:53:36
+[2026-12-06T13:53:36.798+0000] {subprocess.py:106} INFO - [0m13:53:36  1 of 2 START test source_not_null_stg_forecast_hourly_temperature_2m ........... [RUN]
+[2026-12-06T13:53:37.005+0000] {subprocess.py:106} INFO - [0m13:53:37  1 of 2 FAIL 1 source_not_null_stg_forecast_hourly_temperature_2m ............... [[31mFAIL 1[0m in 0.21s]
+[2026-12-06T13:53:37.010+0000] {subprocess.py:106} INFO - [0m13:53:37  2 of 2 START test unique_***_hourly_time ................................... [RUN]
+[2026-12-06T13:53:37.076+0000] {subprocess.py:106} INFO - [0m13:53:37  2 of 2 PASS unique_***_hourly_time ......................................... [[32mPASS[0m in 0.06s]
+[2026-12-06T13:53:37.103+0000] {subprocess.py:106} INFO - [0m13:53:37
+[2026-12-06T13:53:37.104+0000] {subprocess.py:106} INFO - [0m13:53:37  Finished running 2 data tests in 0 hours 0 minutes and 0.56 seconds (0.56s).
+[2026-12-06T13:53:37.251+0000] {subprocess.py:106} INFO - [0m13:53:37
+[2026-12-06T13:53:37.253+0000] {subprocess.py:106} INFO - [0m13:53:37  [31mCompleted with 1 error, 0 partial successes, and 0 warnings:[0m
+[2026-12-06T13:53:37.255+0000] {subprocess.py:106} INFO - [0m13:53:37
+[2026-12-06T13:53:37.257+0000] {subprocess.py:106} INFO - [0m13:53:37  [[31mERROR[0m]: in test source_not_null_stg_forecast_hourly_temperature_2m (models/sources.yml)
+[2026-12-06T13:53:37.259+0000] {subprocess.py:106} INFO - [0m13:53:37    Got 1 result, configured to fail if != 0
+[2026-12-06T13:53:37.260+0000] {subprocess.py:106} INFO - [0m13:53:37
+[2026-12-06T13:53:37.262+0000] {subprocess.py:106} INFO - [0m13:53:37    compiled code at target/compiled/***/models/sources.yml/source_not_null_stg_forecast_hourly_temperature_2m.sql
+[2026-12-06T13:53:37.264+0000] {subprocess.py:106} INFO - [0m13:53:37
+[2026-12-06T13:53:37.266+0000] {subprocess.py:106} INFO - [0m13:53:37  Done. PASS=1 WARN=0 ERROR=1 SKIP=0 NO-OP=0 REUSED=0 TOTAL=2
+[2026-12-06T13:53:37.832+0000] {subprocess.py:110} INFO - Command exited with return code 1
+[2026-12-06T13:53:37.941+0000] {taskinstance.py:3313} ERROR - Task failed with exception
+Traceback (most recent call last):
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/models/taskinstance.py", line 768, in _execute_task
+    result = _execute_callable(context=context, **execute_callable_kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/models/taskinstance.py", line 734, in _execute_callable
+    return ExecutionCallableRunner(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/utils/operator_helpers.py", line 252, in run
+    return self.func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/models/baseoperator.py", line 424, in wrapper
+    return func(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/operators/bash.py", line 276, in execute
+    raise AirflowException(
+airflow.exceptions.AirflowException: Bash command failed. The command returned a non-zero exit code 1.
+[2026-12-06T13:53:37.984+0000] {taskinstance.py:1226} INFO - Marking task as FAILED. dag_id=***_hourly, task_id=dbt_test, run_id=manual__2026-12-06T13:53:13+00:00, execution_date=20261206T135313, start_date=20261206T135320, end_date=20261206T135337
+[2026-12-06T13:53:38.106+0000] {taskinstance.py:341} INFO - ::group::Post task execution logs
+[2026-12-06T13:53:38.109+0000] {standard_task_runner.py:124} ERROR - Failed to execute job 16 for task dbt_test (Bash command failed. The command returned a non-zero exit code 1.; 472)
+Traceback (most recent call last):
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/task/task_runner/standard_task_runner.py", line 117, in _start_by_fork
+    ret = args.func(args, dag=self.dag)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/cli/cli_config.py", line 49, in command
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/utils/cli.py", line 116, in wrapper
+    return f(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/cli/commands/task_command.py", line 483, in task_run
+    task_return_code = _run_task_by_selected_method(args, _dag, ti)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/cli/commands/task_command.py", line 256, in _run_task_by_selected_method
+    return _run_raw_task(args, ti)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/cli/commands/task_command.py", line 341, in _run_raw_task
+    return ti._run_raw_task(
+           ^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/utils/session.py", line 97, in wrapper
+    return func(*args, session=session, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/models/taskinstance.py", line 3006, in _run_raw_task
+    return _run_raw_task(
+           ^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/models/taskinstance.py", line 274, in _run_raw_task
+    TaskInstance._execute_task_with_callbacks(
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/models/taskinstance.py", line 3161, in _execute_task_with_callbacks
+    result = self._execute_task(context, task_orig)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/models/taskinstance.py", line 3185, in _execute_task
+    return _execute_task(self, context, task_orig)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/models/taskinstance.py", line 768, in _execute_task
+    result = _execute_callable(context=context, **execute_callable_kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/models/taskinstance.py", line 734, in _execute_callable
+    return ExecutionCallableRunner(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/utils/operator_helpers.py", line 252, in run
+    return self.func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/models/baseoperator.py", line 424, in wrapper
+    return func(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/operators/bash.py", line 276, in execute
+    raise AirflowException(
+airflow.exceptions.AirflowException: Bash command failed. The command returned a non-zero exit code 1.
+[2026-12-06T13:53:38.152+0000] {local_task_job_runner.py:266} INFO - Task exited with return code 1
+[2026-12-06T13:53:38.231+0000] {taskinstance.py:3901} INFO - 0 downstream tasks scheduled from follow-on schedule check
+[2026-12-06T13:53:38.240+0000] {local_task_job_runner.py:245} INFO - ::endgroup::

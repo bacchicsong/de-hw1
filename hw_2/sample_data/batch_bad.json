@@ -1,0 +1,13 @@
+{
+  "batch_id": "batch_bad",
+  "latitude": 55.75,
+  "longitude": 37.62,
+  "timezone": "Europe/Moscow",
+  "hourly": {
+    "time": ["2026-12-01T06:00"],
+    "temperature_2m": [null],
+    "relative_humidity_2m": [90],
+    "precipitation": [0.0],
+    "wind_speed_10m": [5.0]
+  }
+}

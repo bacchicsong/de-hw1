@@ -1,0 +1,13 @@
+version: 2
+
+sources:
+  - name: stg
+    schema: stg
+    tables:
+      - name: forecast_hourly
+        columns:
+          - name: temperature_2m
+            tests:
+              - not_null:
+                  config:
+                    where: "batch_id = '{{ var('batch_id') }}'"

@@ -4,3 +4,6 @@ __pycache__/
 data/
 *.pyc
 .ipynb_checkpoints/
+hw_2/dbt/target/
+hw_2/dbt/logs/
+hw_2/dbt/dbt_packages/

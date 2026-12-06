@@ -1,0 +1,14 @@
+name: weather
+version: "1.0.0"
+profile: weather
+
+model-paths: ["models"]
+snapshot-paths: ["snapshots"]
+macro-paths: ["macros"]
+
+models:
+  weather:
+    +materialized: incremental
+
+vars:
+  batch_id: batch_1

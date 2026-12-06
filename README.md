@@ -1,5 +1,7 @@
 # ДЗ-1
 
+ДЗ-2 лежит в [hw_2](hw_2/README.md): тот же прогноз, но Airflow, слои stg/ods и инкремент.
+
 Репозиторий: https://github.com/bacchicsong/de-hw1
 
 ## Источник данных

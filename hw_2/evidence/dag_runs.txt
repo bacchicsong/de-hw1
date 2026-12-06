@@ -1,0 +1,28 @@
+              run_id               |  state  
+-----------------------------------+---------
+ manual__2026-12-06T13:45:59+00:00 | success
+ manual__2026-12-06T13:49:27+00:00 | success
+ manual__2026-12-06T13:51:26+00:00 | success
+ manual__2026-12-06T13:53:13+00:00 | failed
+(4 rows)
+
+              run_id               |   task_id    |      state      
+-----------------------------------+--------------+-----------------
+ manual__2026-12-06T13:45:59+00:00 | dbt_run      | success
+ manual__2026-12-06T13:45:59+00:00 | dbt_snapshot | success
+ manual__2026-12-06T13:45:59+00:00 | dbt_test     | success
+ manual__2026-12-06T13:45:59+00:00 | load_stg     | success
+ manual__2026-12-06T13:49:27+00:00 | dbt_run      | success
+ manual__2026-12-06T13:49:27+00:00 | dbt_snapshot | success
+ manual__2026-12-06T13:49:27+00:00 | dbt_test     | success
+ manual__2026-12-06T13:49:27+00:00 | load_stg     | success
+ manual__2026-12-06T13:51:26+00:00 | dbt_run      | success
+ manual__2026-12-06T13:51:26+00:00 | dbt_snapshot | success
+ manual__2026-12-06T13:51:26+00:00 | dbt_test     | success
+ manual__2026-12-06T13:51:26+00:00 | load_stg     | success
+ manual__2026-12-06T13:53:13+00:00 | dbt_run      | upstream_failed
+ manual__2026-12-06T13:53:13+00:00 | dbt_snapshot | upstream_failed
+ manual__2026-12-06T13:53:13+00:00 | dbt_test     | failed
+ manual__2026-12-06T13:53:13+00:00 | load_stg     | success
+(16 rows)
+
