@@ -28,3 +28,18 @@
 | period | до 03:00 или с 03:00, чтобы сравнить ветер |
 
 Это view mart.forecast_hour. Скрипт делает create or replace, отдельной загрузки нет. Цифры всегда текущий ods. Повтор на том же ods даёт те же строки, ничего не копится.
+
+## Сборка
+
+Postgres тот же, что в ДЗ-2. Сначала там должны быть слои, иначе ods пустой.
+
+```powershell
+cd hw_2
+Get-Content ..\hw_3\sql\forecast_hour.sql | docker compose exec -T postgres psql -U weather -d weather -v ON_ERROR_STOP=1
+```
+
+Посмотреть:
+
+```powershell
+docker compose exec postgres psql -U weather -d weather -c "select time at time zone 'Europe/Moscow' as t, temperature_2m, precipitation, wind_speed_10m, has_precip, period from mart.forecast_hour order by 1;"
+```
