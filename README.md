@@ -2,6 +2,8 @@
 
 ДЗ-2 лежит в [hw_2](hw_2/README.md): тот же прогноз, но Airflow, слои stg/ods и инкремент.
 
+ДЗ-3 лежит в [hw_3](hw_3/README.md): витрина поверх ods и дашборд.
+
 Репозиторий: https://github.com/bacchicsong/de-hw1
 
 ## Источник данных
