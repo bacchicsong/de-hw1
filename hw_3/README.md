@@ -43,3 +43,11 @@ Get-Content ..\hw_3\sql\forecast_hour.sql | docker compose exec -T postgres psql
 ```powershell
 docker compose exec postgres psql -U weather -d weather -c "select time at time zone 'Europe/Moscow' as t, temperature_2m, precipitation, wind_speed_10m, has_precip, period from mart.forecast_hour order by 1;"
 ```
+
+## Что вышло
+
+Прогнал на текущем ods. После batch_2 там 6 часов, во view те же 6. Осадки в 03:00 и 04:00, у них has_precip = t. В 01:00 температура -3, это уже batch_2, не -3.5.
+
+Повторил create or replace на том же ods: снова 6 строк и 6 разных time, ничего не скопилось.
+
+Вывод psql в evidence/forecast_hour.txt.
