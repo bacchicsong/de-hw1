@@ -51,3 +51,21 @@ docker compose exec postgres psql -U weather -d weather -c "select time at time 
 Повторил create or replace на том же ods: снова 6 строк и 6 разных time, ничего не скопилось.
 
 Вывод psql в evidence/forecast_hour.txt.
+
+## Проверки
+
+Две, скрипт sql/checks.sql. Если что-то не сходится, psql падает.
+
+Первая: time уникален, time, температура и period без null.
+
+Вторая: сумма осадков и число часов с осадками во view те же, что в ods. Час с осадками считается как precipitation > 0, во view это has_precip.
+
+Тоже из hw_2:
+
+```powershell
+Get-Content ..\hw_3\sql\checks.sql | docker compose exec -T postgres psql -U weather -d weather -v ON_ERROR_STOP=1
+```
+
+Прошло. 6 строк, 6 разных time, пустых нет. Осадки 0.3 и там и там, часов с осадками 2.
+
+Вывод в evidence/checks.txt.

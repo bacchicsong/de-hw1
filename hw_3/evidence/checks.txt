@@ -1,0 +1,16 @@
+ключ
+
+ rows | uniq | bad_nulls 
+------+------+-----------
+    6 |    6 |         0
+(1 row)
+
+осадки против ods
+
+ mart_precip | ods_precip | mart_precip_hours | ods_precip_hours 
+-------------+------------+-------------------+------------------
+         0.3 |        0.3 |                 2 |                2
+(1 row)
+
+DO
+DO
