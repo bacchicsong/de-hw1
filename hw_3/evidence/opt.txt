@@ -1,0 +1,17 @@
+== no index
+ Aggregate  (cost=3587.03..3587.04 rows=1 width=8) (actual time=112.790..112.793 rows=1 loops=1)
+   Buffers: shared hit=1082
+   ->  Seq Scan on opt_probe  (cost=0.00..3582.00 rows=2011 width=0) (actual time=0.036..112.260 rows=1999 loops=1)
+         Filter: ("time" < '2027-02-22 08:00:00'::timestamp without time zone)
+         Rows Removed by Filter: 198001
+         Buffers: shared hit=1082
+ Execution Time: 113.708 ms
+
+== index on time
+ Aggregate  (cost=80.16..80.17 rows=1 width=8) (actual time=16.078..16.079 rows=1 loops=1)
+   Buffers: shared hit=11 read=8
+   ->  Index Only Scan using opt_probe_time_idx on opt_probe  (cost=0.42..75.07 rows=2037 width=0) (actual time=0.809..15.692 rows=1999 loops=1)
+         Index Cond: ("time" < '2027-02-22 08:00:00'::timestamp without time zone)
+         Heap Fetches: 1999
+         Buffers: shared hit=11 read=8
+ Execution Time: 17.197 ms

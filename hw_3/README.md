@@ -137,3 +137,34 @@ where period = 'с 03:00';
 тоже -4.53. Вывод в evidence/bi.txt.
 
 Скрины: evidence/dashboard.png, dashboard_line.png, dashboard_wind.png, dashboard_filter.png, dashboard_filter_wind.png.
+
+## Инкремент
+
+Часовая view как была. Рядом таблица mart.period_stats: строка = период, в ней число часов, средняя температура, средний ветер, сумма осадков. Функция mart.refresh_periods пересчитывает только периоды тех часов, которые передал. Остальные строки не трогает.
+
+Скрипты sql/period_stats.sql и sql/period_incr.sql. Тоже из hw_2:
+
+```powershell
+Get-Content ..\hw_3\sql\period_stats.sql | docker compose exec -T postgres psql -U weather -d weather -v ON_ERROR_STOP=1
+Get-Content ..\hw_3\sql\period_incr.sql | docker compose exec -T postgres psql -U weather -d weather -v ON_ERROR_STOP=1
+```
+
+Убрал из ods 04:00 и 05:00 и обновил только их. У "с 03:00" стало 1 час, средняя -4.20, сумма осадков 0.10, updated_at новый. "до 03:00" остался -3.37 и со старым updated_at. Вернул часы, "с 03:00" снова 3 часа и -4.53. Повтор того же вызова: всё ещё 2 строки, сумма осадков 0.30.
+
+Потом поменял температуру в 01:00 на -4. "до 03:00" стало -3.70. "с 03:00" осталось -4.53, updated_at не сдвинулся. Вернул -3. В ods снова 6 строк, в 01:00 температура -3.
+
+Вывод в evidence/period_incr.txt.
+
+## Индекс
+
+На 6 строках ods индекс ничего не меняет, план и так короткий. Тот же отбор по времени прогнал на копии почасовой таблицы, 200 тысяч строк, таблицу потом удалил. Вход до и после один.
+
+sql/opt.sql, из hw_2:
+
+```powershell
+Get-Content ..\hw_3\sql\opt.sql | docker compose exec -T postgres psql -U weather -d weather -v ON_ERROR_STOP=1
+```
+
+Без индекса seq scan, 1082 страницы, 114 мс, отфильтровал 198001 строку. Индекс по time: index only scan, 19 страниц (11 hit + 8 read), 17 мс. Строк в обоих случаях 1999.
+
+Вывод в evidence/opt.txt.
