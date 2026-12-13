@@ -69,3 +69,57 @@ Get-Content ..\hw_3\sql\checks.sql | docker compose exec -T postgres psql -U wea
 Прошло. 6 строк, 6 разных time, пустых нет. Осадки 0.3 и там и там, часов с осадками 2.
 
 Вывод в evidence/checks.txt.
+
+## Дашборд
+
+Metabase, читает mart.forecast_hour. Postgres из hw_2 уже должен быть поднят, view собрана.
+
+```powershell
+docker run -d --name metabase --network hw_2_default -p 3000:3000 metabase/metabase:v0.65.9.4
+```
+
+Первый старт долгий, у меня минут десять. Потом http://localhost:3000
+
+Логин admin@example.com, пароль Moskva-2026.
+
+База Postgres: хост postgres, порт 5432, база weather, пользователь и пароль как в hw_2/.env.
+
+Три карточки. В каждой SQL, плюс фильтр Metabase по полю period. На дашборде фильтр один, называется Период, висит на всех трёх.
+
+Средняя температура, число. Среднее по часам, °C, не сумма.
+
+```sql
+select round(avg(temperature_2m)::numeric, 2) as avg_c
+from mart.forecast_hour
+```
+
+Температура по часам, линия. Ось Y в °C. На час одна строка, точка = температура этого часа.
+
+```sql
+select time, temperature_2m
+from mart.forecast_hour
+order by time
+```
+
+Ветер по периодам, столбцы. Средний ветер внутри period, км/ч.
+
+```sql
+select period, round(avg(wind_speed_10m)::numeric, 2) as avg_wind
+from mart.forecast_hour
+group by period
+order by period
+```
+
+Без фильтра средняя -3.95, ветра два столбца: до 03:00 ниже, с 03:00 выше. Фильтр "с 03:00" меняет все три: средняя стала -4.53, на линии остаются часы с трёх, на ветре один столбец.
+
+Тот же фильтр в psql:
+
+```sql
+select round(avg(temperature_2m)::numeric, 2) as avg_c
+from mart.forecast_hour
+where period = 'с 03:00';
+```
+
+тоже -4.53. Вывод в evidence/bi.txt.
+
+Скрины: evidence/dashboard.png, dashboard_line.png, dashboard_wind.png, dashboard_filter.png, dashboard_filter_wind.png.

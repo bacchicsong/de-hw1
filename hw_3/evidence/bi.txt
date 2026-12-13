@@ -1,0 +1,12 @@
+фильтр период = с 03:00
+
+на дашборде средняя температура -4.53 °C
+
+ avg_c 
+-------
+ -4.53
+(1 row)
+
+select round(avg(temperature_2m)::numeric, 2) as avg_c
+from mart.forecast_hour
+where period = 'с 03:00';
